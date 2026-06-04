@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, jsonify
 import psutil
 import socket
 
@@ -14,11 +14,20 @@ def check_server(ip, port):
         return "ONLINE"
     return "OFFLINE"
 
-@app.route("/")
-def home():
+def get_monitoring_data():
     cpu = psutil.cpu_percent(interval=1)
     ram = psutil.virtual_memory().percent
     server_status = check_server("127.0.0.1", 5000)
+
+    return {
+        "cpu_percent": cpu,
+        "ram_percent": ram,
+        "server_status": server_status
+    }
+
+@app.route("/")
+def home():
+    data = get_monitoring_data()
 
     return f"""
     <html>
@@ -77,23 +86,27 @@ def home():
             <h1>MCraft Infrastructure Monitoring</h1>
 
             <div class="card">
-                CPU-Auslastung: <span class="value">{cpu}%</span>
+                CPU-Auslastung: <span class="value">{data["cpu_percent"]}%</span>
             </div>
 
             <div class="card">
-                RAM-Auslastung: <span class="value">{ram}%</span>
+                RAM-Auslastung: <span class="value">{data["ram_percent"]}%</span>
             </div>
 
             <div class="card">
-                Serverstatus: <span class="{server_status.lower()}">{server_status}</span>
+                Serverstatus: <span class="{data["server_status"].lower()}">{data["server_status"]}</span>
             </div>
 
             <div class="card">
-                Aktualisierung: alle 5 Sekunden
+                API-Endpunkt: <span class="value">/api/status</span>
             </div>
         </div>
     </body>
     </html>
     """
+
+@app.route("/api/status")
+def api_status():
+    return jsonify(get_monitoring_data())
 
 app.run(host="0.0.0.0", port=5000)
