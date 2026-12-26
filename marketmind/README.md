@@ -27,48 +27,43 @@ Missing ones can be installed with `winget install Git.Git`, `winget install Pyt
 Get the code:
 
 ```powershell
-git clone --branch claude/project-thread-qz57ju https://github.com/kocherryan2009-source/minecraft-server-monitoring.git
-cd minecraft-server-monitoring\marketmind
+git clone https://github.com/kocherryan2009-source/MarketMind.git
+cd MarketMind
 ```
 
-Install the backend and the frontend once:
+## Start
 
 ```powershell
+powershell -ExecutionPolicy Bypass -File .\start.ps1
+```
+
+The first run installs everything into the project folder, which takes a few minutes. The script then
+starts the backend and the frontend and opens <http://localhost:3000>. Press Ctrl+C to stop both.
+It installs again only when a dependency file changed. Options: `-SetupOnly` installs without
+starting, `-NoBrowser` does not open the browser.
+
+The API documentation is at <http://localhost:8000/docs>. The database is created at
+`backend\data\marketmind.db`.
+
+### Start by hand
+
+This does the same without the script. `npm.cmd` also works when PowerShell blocks scripts.
+
+```powershell
+# Once
 cd backend
 py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 Copy-Item .env.example .env
-
 cd ..\frontend
 npm.cmd ci
-cd ..
-```
 
-These commands do not activate the virtual environment and use `npm.cmd`, so they also work when
-PowerShell blocks scripts.
-
-## Start
-
-Use two PowerShell windows, both opened in the `marketmind` folder.
-
-Window 1, backend:
-
-```powershell
-cd backend
+# Window 1, in backend
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
-```
 
-Window 2, frontend:
-
-```powershell
-cd frontend
+# Window 2, in frontend
 npm.cmd run dev
 ```
-
-Open <http://localhost:3000>. The API documentation is at <http://localhost:8000/docs>.
-Press Ctrl+C in each window to stop. The database is created at `backend\data\marketmind.db`.
-
-For a faster frontend without live reload, use `npm.cmd run build` and then `npm.cmd run start`.
 
 ## Load your own data
 
@@ -88,8 +83,8 @@ not use up the limit.
 All values are optional. See [`backend/.env.example`](backend/.env.example) and
 [`frontend/.env.example`](frontend/.env.example).
 
-If port 8000 is taken, start the backend with another `--port` and set `BACKEND_URL` in
-`frontend\.env.local`. Restart `npm.cmd run dev`; for a production build, build again, because the
+`start.ps1` always uses ports 8000 and 3000. To use others, start by hand: run the backend with another `--port` and set
+`BACKEND_URL` in `frontend\.env.local`. Restart `npm.cmd run dev`; for a production build, build again, because the
 address is fixed at build time. If you change the frontend port, add its address to `CORS_ORIGINS`
 in `backend\.env`, otherwise saving is refused.
 
@@ -111,8 +106,9 @@ npm.cmd run build
 
 | Symptom | Solution |
 | --- | --- |
-| "The MarketMind backend is not responding" | Start the backend in window 1 and check that it uses port 8000. |
+| "The MarketMind backend is not responding" | Start the app again and read the backend messages in the PowerShell window. |
 | "This origin is not allowed" | Open the app at `localhost:3000`, or add your address to `CORS_ORIGINS`. |
+| "Port 3000 is already in use" (or 8000) | MarketMind may already be running in another window. Stop it there. |
 | `py` is not found | Use `python` instead, or reinstall Python with the launcher. |
 | You want to start over | Stop the backend and delete `backend\data`. This removes imports and the watchlist. |
 

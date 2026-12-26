@@ -1,7 +1,8 @@
 # MarketMind
 
 Local market data dashboard. FastAPI backend, Next.js frontend, SQLite. Phase status: `ROADMAP.md`.
-Setup and Windows commands: `README.md`. This folder is independent of the rest of the repository.
+Setup and Windows commands: `README.md`. `start.ps1` installs and starts everything on Windows. It must
+stay ASCII and work in Windows PowerShell 5.1.
 
 ## Architecture
 
