@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-canvas: #090a0c;
+  --color-surface: #121417;
+  --color-raised: #1b1e22;
+  --color-line: #24282d;
+  --color-line-strong: #3a4047;
+  --color-ink: #eceef0;
+  --color-ink-2: #a6adb5;
+  --color-ink-3: #838b94;
+  /* Direction. The fills are darker than the text tones so that small text stays readable. */
+  --color-up: #34c795;
+  --color-down: #f4737c;
+  --color-up-fill: #12a67a;
+  --color-down-fill: #e5484d;
+  /* Reserved for "this is not real or not current data". */
+  --color-caution: #e0b050;
+
+  --font-sans: "IBM Plex Sans Variable", "Segoe UI", system-ui, sans-serif;
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans text-sm antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+  button,
+  select {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .field {
+    @apply border-line-strong bg-canvas text-ink placeholder:text-ink-3 h-9 w-full rounded-md border px-3 text-sm;
+  }
+  .button {
+    @apply bg-ink text-canvas inline-flex h-9 items-center justify-center gap-2 rounded-md px-4 text-sm font-medium whitespace-nowrap transition-colors hover:bg-white disabled:opacity-50;
+  }
+  .button-quiet {
+    @apply border-line-strong text-ink-2 hover:bg-raised hover:text-ink inline-flex h-8 items-center gap-1.5 rounded-md border px-3 text-xs font-medium whitespace-nowrap transition-colors disabled:opacity-50;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
