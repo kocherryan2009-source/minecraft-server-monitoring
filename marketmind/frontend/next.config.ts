@@ -11,6 +11,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Do not let Next.js write its own AGENTS.md into the project.
+  experimental: { agentUpgrade: false },
   turbopack: { root: import.meta.dirname },
   rewrites: async () => [{ source: "/api/:path*", destination: `${backendUrl}/api/:path*` }],
   headers: async () => [{ source: "/:path*", headers: securityHeaders }],
