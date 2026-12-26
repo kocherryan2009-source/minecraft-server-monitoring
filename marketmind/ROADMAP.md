@@ -8,12 +8,12 @@
 - [x] Overview, Markets, asset pages, Watchlist, Settings
 - [x] Candlestick and line charts with volume
 - [x] Tests, linting, Windows instructions
+- [x] `start.ps1` installs and starts everything, checked on Windows 11 with Python 3.13 and Node 24
 
 ## Open from Phase 1
 
-- [ ] Run the setup once on Windows (developed and tested on Linux)
 - [ ] Try Alpha Vantage with a real key (tested against simulated answers)
-- [ ] Decide whether MarketMind gets its own repository
+- [ ] Create the private GitHub repository `MarketMind` and push `main` to it
 
 ## Phase 2: technical analysis
 

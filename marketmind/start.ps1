@@ -32,6 +32,15 @@ function Find-Python {
         & $exe @arguments -c 'import sys; sys.exit(sys.version_info < (3, 12))' 2>$null
         if ($LASTEXITCODE -eq 0) { return $candidate }
     }
+    # uv keeps its Python versions off the PATH. Prefer 3.13, then accept any newer one.
+    $uv = Get-Command uv, (Join-Path $HOME '.local\bin\uv.exe') -ErrorAction SilentlyContinue |
+        Select-Object -First 1
+    if ($uv) {
+        foreach ($request in @('3.13', '>=3.12')) {
+            $found = & $uv.Source python find --system --no-python-downloads $request 2>$null
+            if ($LASTEXITCODE -eq 0 -and $found) { return $found }
+        }
+    }
     throw 'Python 3.12 or newer was not found. Install it with: winget install Python.Python.3.13'
 }
 

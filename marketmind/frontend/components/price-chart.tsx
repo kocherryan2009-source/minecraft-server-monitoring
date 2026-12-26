@@ -60,6 +60,8 @@ export function PriceChart({
         fontSize: 11,
         panes: { separatorColor: COLORS.border, enableResize: false },
       },
+      // Otherwise the date axis follows the browser language and not the language of the app.
+      localization: { locale: "en-GB" },
       grid: { vertLines: { visible: false }, horzLines: { color: COLORS.grid } },
       rightPriceScale: { borderVisible: false, entireTextOnly: true },
       timeScale: { borderColor: COLORS.border, fixLeftEdge: true, fixRightEdge: true },

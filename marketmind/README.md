@@ -24,6 +24,9 @@ node --version    # 20.9 or newer
 Missing ones can be installed with `winget install Git.Git`, `winget install Python.Python.3.13` and
 `winget install OpenJS.NodeJS.LTS`. Open a new PowerShell window afterwards.
 
+If you use [uv](https://docs.astral.sh/uv/), `py` may be missing. `start.ps1` then uses a Python 3.12 or
+newer that uv has installed, preferably 3.13. `uv python install 3.13` adds one.
+
 Get the code:
 
 ```powershell
@@ -109,7 +112,7 @@ npm.cmd run build
 | "The MarketMind backend is not responding" | Start the app again and read the backend messages in the PowerShell window. |
 | "This origin is not allowed" | Open the app at `localhost:3000`, or add your address to `CORS_ORIGINS`. |
 | "Port 3000 is already in use" (or 8000) | MarketMind may already be running in another window. Stop it there. |
-| `py` is not found | Use `python` instead, or reinstall Python with the launcher. |
+| `py` is not found | Use `start.ps1`, which also finds `python` and Python versions from uv. By hand, use `python`, or the path that `uv python find 3.13` prints. |
 | You want to start over | Stop the backend and delete `backend\data`. This removes imports and the watchlist. |
 
 ## Disclaimer
