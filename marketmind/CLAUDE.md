@@ -26,6 +26,7 @@ Browser -> Next.js :3000 -> (rewrite /api/*) -> FastAPI :8000 -> providers -> SQ
 - Never average synthetic and real prices together. The overview covers one source at a time.
 - Asset ids are `source:SYMBOL`, for example `csv:AAPL`, so sources never collide.
 - List views call `get_bars(allow_fetch=False)` and must not spend an API quota.
+- Both servers listen on 127.0.0.1 only, because the app has no login.
 - API keys stay in `backend/.env`. Alpha Vantage puts the key in the URL: never log URLs, httpx
   exceptions or its message texts.
 - Errors for users are `AppError` subclasses. Anything else becomes a generic 500.
